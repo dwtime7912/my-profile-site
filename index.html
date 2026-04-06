@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>동원 | 차량 개발자</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary:   '#111111',
+            secondary: '#1c1c1c',
+            accent:    '#38bdf8',
+            btn:       '#0ea5e9',
+            muted:     '#64748b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-primary text-slate-100 font-sans antialiased">
+
+  <!-- ═══════════════════════════════════════════
+       NAVBAR
+  ═══════════════════════════════════════════ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="text-xl font-bold text-white tracking-tight">
+        <span class="text-accent">동</span>원
+      </a>
+
+      <!-- Desktop nav -->
+      <ul class="hidden md:flex gap-8 text-sm font-medium text-slate-400">
+        <li><a href="#about"    class="nav-link hover:text-white transition-colors duration-200">About</a></li>
+        <li><a href="#skills"   class="nav-link hover:text-white transition-colors duration-200">Skills</a></li>
+        <li><a href="#projects" class="nav-link hover:text-white transition-colors duration-200">Projects</a></li>
+        <li><a href="#contact"  class="nav-link hover:text-white transition-colors duration-200">Contact</a></li>
+      </ul>
+
+      <!-- Mobile hamburger -->
+      <button id="menu-btn" class="md:hidden text-slate-300 hover:text-white focus:outline-none text-2xl">
+        <span id="hamburger-icon">☰</span>
+      </button>
+    </div>
+
+    <!-- Mobile dropdown menu -->
+    <div id="mobile-menu" class="md:hidden bg-secondary/95 backdrop-blur-md px-6 pb-4">
+      <ul class="flex flex-col gap-4 text-sm font-medium text-slate-400 pt-2">
+        <li><a href="#about"    class="nav-link hover:text-white transition-colors duration-200 block py-1">About</a></li>
+        <li><a href="#skills"   class="nav-link hover:text-white transition-colors duration-200 block py-1">Skills</a></li>
+        <li><a href="#projects" class="nav-link hover:text-white transition-colors duration-200 block py-1">Projects</a></li>
+        <li><a href="#contact"  class="nav-link hover:text-white transition-colors duration-200 block py-1">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════════════ -->
+  <section id="hero" class="hero-gradient dot-pattern min-h-screen flex items-center">
+    <div class="max-w-6xl mx-auto px-6 py-24">
+      <div class="max-w-2xl">
+        <p class="text-accent text-sm font-semibold tracking-widest uppercase mb-4">
+          안녕하세요 👋
+        </p>
+        <h1 class="text-6xl md:text-7xl lg:text-8xl font-extrabold text-white leading-tight mb-4">
+          저는 <span class="text-accent">동원</span>입니다
+        </h1>
+        <div class="text-xl md:text-2xl text-slate-300 font-medium mb-6 h-8">
+          <span id="typing-text" class="typing-cursor"></span>
+        </div>
+        <p class="text-slate-400 text-base md:text-lg leading-relaxed mb-10 max-w-xl">
+          차량 전장 시스템과 임베디드 소프트웨어 개발을 전문으로 합니다.<br />
+          AUTOSAR 기반 ECU 개발부터 CAN/LIN 통신 분석까지,<br />
+          안전하고 신뢰성 높은 차량 소프트웨어를 만들어갑니다.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#projects" class="btn-primary px-6 py-3 rounded-lg font-semibold text-sm">
+            프로젝트 보기
+          </a>
+          <a href="#contact" class="btn-outline px-6 py-3 rounded-lg font-semibold text-sm">
+            연락하기
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       ABOUT SECTION
+  ═══════════════════════════════════════════ -->
+  <section id="about" class="py-24 bg-secondary/40">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal">
+        <h2 class="text-3xl font-bold text-white section-title mb-12">About Me</h2>
+      </div>
+      <div class="reveal grid md:grid-cols-2 gap-12 items-center">
+        <!-- Avatar -->
+        <div class="flex justify-center md:justify-start">
+          <div class="w-52 h-52 rounded-2xl bg-gradient-to-br from-sky-500/20 to-blue-600/10 border border-sky-400/30 flex items-center justify-center text-8xl shadow-lg">
+            🚗
+          </div>
+        </div>
+        <!-- Bio -->
+        <div>
+          <p class="text-slate-300 text-base leading-relaxed mb-4">
+            안녕하세요! 저는 <span class="text-accent font-semibold">차량 개발자</span>로서
+            자동차 전장 시스템과 임베디드 소프트웨어 설계에 열정을 가지고 있습니다.
+          </p>
+          <p class="text-slate-300 text-base leading-relaxed mb-4">
+            AUTOSAR 플랫폼과 CAN/LIN 프로토콜을 기반으로 한 ECU 소프트웨어 개발 경험이 있으며,
+            안전하고 효율적인 차량 제어 시스템 구현을 목표로 합니다.
+          </p>
+          <p class="text-slate-300 text-base leading-relaxed mb-8">
+            새로운 차량 기술 트렌드(V2X, OTA 업데이트, 자율주행)에도 꾸준히 관심을 갖고 학습 중입니다.
+          </p>
+          <!-- Tags -->
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300">🔧 ECU 개발</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300">📡 CAN/LIN</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300">🚘 AUTOSAR</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300">🤖 임베디드 시스템</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       SKILLS SECTION
+  ═══════════════════════════════════════════ -->
+  <section id="skills" class="py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal">
+        <h2 class="text-3xl font-bold text-white section-title mb-12">Skills</h2>
+      </div>
+
+      <!-- Skill groups -->
+      <div class="reveal grid md:grid-cols-3 gap-8">
+        <!-- Group 1 -->
+        <div class="bg-secondary/60 rounded-2xl overflow-hidden border border-slate-700/50">
+          <img src="https://picsum.photos/seed/11/400/144" alt="Vehicle Embedded" class="w-full h-36 object-cover opacity-75" />
+          <div class="p-6">
+            <h3 class="text-accent font-semibold text-sm uppercase tracking-wider mb-4">Vehicle / Embedded</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-badge text-sm px-3 py-1.5 rounded-lg bg-slate-700/60 text-slate-300 border border-slate-600/40 cursor-default">AUTOSAR</span>
+              <span class="skill-badge text-sm px-3 py-1.5 rounded-lg bg-slate-700/60 text-slate-300 border border-slate-600/40 cursor-default">CAN / LIN</span>
+              <span class="skill-badge text-sm px-3 py-1.5 rounded-lg bg-slate-700/60 text-slate-300 border border-slate-600/40 cursor-default">OBD-II</span>
+              <span class="skill-badge text-sm px-3 py-1.5 rounded-lg bg-slate-700/60 text-slate-300 border border-slate-600/40 cursor-default">ECU</span>
+              <span class="skill-badge text-sm px-3 py-1.5 rounded-lg bg-slate-700/60 text-slate-300 border border-slate-600/40 cursor-default">RTOS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Group 2 -->
+        <div class="bg-secondary/60 rounded-2xl overflow-hidden border border-slate-700/50">
+          <img src="https://picsum.photos/seed/42/400/144" alt="Programming" class="w-full h-36 object-cover opacity-75" />
+          <div class="p-6">
+            <h3 class="text-accent font-semibold text-sm uppercase tracking-wider mb-4">Programming</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-badge text-sm px-3 py-1.5 rounded-lg bg-slate-700/60 text-slate-300 border border-slate-600/40 cursor-default">C</span>
+              <span class="skill-badge text-sm px-3 py-1.5 rounded-lg bg-slate-700/60 text-slate-300 border border-slate-600/40 cursor-default">C++</span>
+              <span class="skill-badge text-sm px-3 py-1.5 rounded-lg bg-slate-700/60 text-slate-300 border border-slate-600/40 cursor-default">Python</span>
+              <span class="skill-badge text-sm px-3 py-1.5 rounded-lg bg-slate-700/60 text-slate-300 border border-slate-600/40 cursor-default">MATLAB</span>
+              <span class="skill-badge text-sm px-3 py-1.5 rounded-lg bg-slate-700/60 text-slate-300 border border-slate-600/40 cursor-default">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Group 3 -->
+        <div class="bg-secondary/60 rounded-2xl overflow-hidden border border-slate-700/50">
+          <img src="https://picsum.photos/seed/73/400/144" alt="Tools & OS" class="w-full h-36 object-cover opacity-75" />
+          <div class="p-6">
+            <h3 class="text-accent font-semibold text-sm uppercase tracking-wider mb-4">Tools & OS</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-badge text-sm px-3 py-1.5 rounded-lg bg-slate-700/60 text-slate-300 border border-slate-600/40 cursor-default">Git</span>
+              <span class="skill-badge text-sm px-3 py-1.5 rounded-lg bg-slate-700/60 text-slate-300 border border-slate-600/40 cursor-default">Linux</span>
+              <span class="skill-badge text-sm px-3 py-1.5 rounded-lg bg-slate-700/60 text-slate-300 border border-slate-600/40 cursor-default">CANalyzer</span>
+              <span class="skill-badge text-sm px-3 py-1.5 rounded-lg bg-slate-700/60 text-slate-300 border border-slate-600/40 cursor-default">Vector Tools</span>
+              <span class="skill-badge text-sm px-3 py-1.5 rounded-lg bg-slate-700/60 text-slate-300 border border-slate-600/40 cursor-default">Qt</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       PROJECTS SECTION
+  ═══════════════════════════════════════════ -->
+  <section id="projects" class="py-24 bg-secondary/40">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal">
+        <h2 class="text-3xl font-bold text-white section-title mb-12">Projects</h2>
+      </div>
+
+      <div class="reveal grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Card 1 -->
+        <div class="project-card bg-secondary rounded-2xl overflow-hidden border border-slate-700/60 flex flex-col">
+          <img src="https://picsum.photos/seed/21/400/160" alt="ECU 시뮬레이터" class="w-full h-40 object-cover opacity-80" />
+          <div class="p-6 flex flex-col flex-1">
+          <h3 class="text-lg font-bold text-white mb-2">ECU 시뮬레이터</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">
+            AUTOSAR 기반의 가상 ECU 환경 시뮬레이션 툴.
+            실제 하드웨어 없이 소프트웨어 컴포넌트를 테스트할 수 있는 환경 구축.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="text-xs px-2 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-400/20">C++</span>
+            <span class="text-xs px-2 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-400/20">Python</span>
+            <span class="text-xs px-2 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-400/20">AUTOSAR</span>
+          </div>
+          <div class="flex gap-3">
+            <a href="#" class="btn-outline text-xs px-4 py-2 rounded-lg font-medium flex-1 text-center">
+              GitHub
+            </a>
+            <a href="#" class="btn-primary text-xs px-4 py-2 rounded-lg font-medium flex-1 text-center">
+              Demo
+            </a>
+          </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="project-card bg-secondary rounded-2xl overflow-hidden border border-slate-700/60 flex flex-col">
+          <img src="https://picsum.photos/seed/55/400/160" alt="CAN 버스 분석기" class="w-full h-40 object-cover opacity-80" />
+          <div class="p-6 flex flex-col flex-1">
+          <h3 class="text-lg font-bold text-white mb-2">CAN 버스 분석기</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">
+            차량 CAN 메시지를 실시간으로 캡처·분석하는 모니터링 툴.
+            DBC 파일 파싱 및 신호 시각화 기능 포함.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="text-xs px-2 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-400/20">Python</span>
+            <span class="text-xs px-2 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-400/20">CAN/LIN</span>
+            <span class="text-xs px-2 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-400/20">Qt</span>
+          </div>
+          <div class="flex gap-3">
+            <a href="#" class="btn-outline text-xs px-4 py-2 rounded-lg font-medium flex-1 text-center">
+              GitHub
+            </a>
+            <a href="#" class="btn-primary text-xs px-4 py-2 rounded-lg font-medium flex-1 text-center">
+              Demo
+            </a>
+          </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="project-card bg-secondary rounded-2xl overflow-hidden border border-slate-700/60 flex flex-col">
+          <img src="https://picsum.photos/seed/87/400/160" alt="차량 진단 대시보드" class="w-full h-40 object-cover opacity-80" />
+          <div class="p-6 flex flex-col flex-1">
+          <h3 class="text-lg font-bold text-white mb-2">차량 진단 대시보드</h3>
+          <p class="text-slate-400 text-sm leading-relaxed mb-4 flex-1">
+            OBD-II 프로토콜을 통해 차량 상태 데이터를 수집하고
+            웹 기반으로 실시간 시각화하는 대시보드 애플리케이션.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-5">
+            <span class="text-xs px-2 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-400/20">JavaScript</span>
+            <span class="text-xs px-2 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-400/20">HTML</span>
+            <span class="text-xs px-2 py-1 rounded bg-sky-500/15 text-sky-300 border border-sky-400/20">CSS</span>
+          </div>
+          <div class="flex gap-3">
+            <a href="#" class="btn-outline text-xs px-4 py-2 rounded-lg font-medium flex-1 text-center">
+              GitHub
+            </a>
+            <a href="#" class="btn-primary text-xs px-4 py-2 rounded-lg font-medium flex-1 text-center">
+              Demo
+            </a>
+          </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       CONTACT SECTION
+  ═══════════════════════════════════════════ -->
+  <section id="contact" class="py-24">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <div class="reveal">
+        <h2 class="text-3xl font-bold text-white section-title inline-block mb-4">Contact</h2>
+        <p class="text-slate-400 text-base mt-6 mb-10">
+          프로젝트 협업이나 채용 문의는 언제든 환영합니다.
+        </p>
+      </div>
+
+      <div class="reveal flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <!-- Email -->
+        <a href="mailto:dwtime@naver.com"
+           class="flex items-center gap-3 bg-secondary/70 border border-slate-700/60 hover:border-accent/60 rounded-xl px-6 py-4 text-slate-300 hover:text-white transition-all duration-200 group min-w-[220px]">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent group-hover:scale-110 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span class="text-sm font-medium">dwtime@naver.com</span>
+        </a>
+
+        <!-- GitHub -->
+        <a href="https://github.com/dwtime" target="_blank" rel="noopener noreferrer"
+           class="flex items-center gap-3 bg-secondary/70 border border-slate-700/60 hover:border-accent/60 rounded-xl px-6 py-4 text-slate-300 hover:text-white transition-all duration-200 group min-w-[220px]">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-accent group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/>
+          </svg>
+          <span class="text-sm font-medium">github.com/dwtime</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════ -->
+  <footer class="bg-secondary/30 border-t border-slate-700/40 py-6 text-center">
+    <p class="text-slate-500 text-sm">
+      © 2026 동원. Built with HTML, Tailwind CSS & JavaScript.
+    </p>
+  </footer>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
